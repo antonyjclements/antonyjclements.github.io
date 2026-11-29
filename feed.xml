@@ -6,7 +6,14 @@
     <description>Notes on building software by Antony Clements.</description>
     <language>en-us</language>
     <atom:link href="https://antonyjclements.github.io/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 10 Nov 2026 14:37:11 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:40:37 GMT</lastBuildDate>
+    <item>
+      <title>Park the ticket, not the queue</title>
+      <link>https://antonyjclements.github.io/posts/park-the-ticket-not-the-queue/</link>
+      <guid isPermaLink="true">https://antonyjclements.github.io/posts/park-the-ticket-not-the-queue/</guid>
+      <pubDate>Sun, 29 Nov 2026 14:40:37 GMT</pubDate>
+      <description>A one-worker rehearsal for aw-manage, a restart test with a fake connector, and how to try both.</description>
+    </item>
     <item>
       <title>Project memory, automatic checks and the work worth measuring</title>
       <link>https://antonyjclements.github.io/posts/project-memory-automatic-checks/</link>
