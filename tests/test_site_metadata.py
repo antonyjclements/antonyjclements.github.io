@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://antonyjclements.github.io'
+GUIDE = BASE + '/augmented-workflow/'
 PAGES = [ROOT / 'index.html', ROOT / 'experiments/index.html', *sorted((ROOT / 'posts').glob('*/index.html'))]
 
 
@@ -48,11 +49,17 @@ class SiteMetadataTests(unittest.TestCase):
                 self.assertEqual(page.meta['twitter:image'], page.meta['og:image'])
                 self.assertTrue(page.meta['og:image:alt'])
                 self.assertTrue((ROOT / 'assets/social-preview.png').is_file())
-                self.assertFalse(any(href.startswith(BASE) for href in page.anchors))
+                self.assertFalse(any(href.startswith(BASE) and href != GUIDE for href in page.anchors))
                 for href in page.anchors:
                     if href.startswith('/'):
                         target = ROOT / href.split('#')[0].lstrip('/')
                         self.assertTrue(target.exists(), href)
+
+    def test_field_guide_is_linked_from_every_page_and_twice_from_home(self):
+        self.assertGreaterEqual(Page(ROOT / 'index.html').anchors.count(GUIDE), 2)
+        for path in [*PAGES, ROOT / '404.html']:
+            with self.subTest(page=path):
+                self.assertIn(GUIDE, Page(path).anchors)
 
     def test_feed_dates_match_article_dates_and_home_listings(self):
         channel = ET.parse(ROOT / 'feed.xml').getroot().find('channel')

@@ -1,0 +1,112 @@
+/* The arcade keeps its original visual identity inside the game dialog. */
+.arcade-dialog {
+  width:min(600px,calc(100% - 24px));
+  padding:24px;
+  background:#0b101b;
+  color:#f1f7ff;
+  border:1px solid #b7ef74;
+  box-shadow:8px 8px 0 #41572f;
+  max-height:calc(100dvh - 24px);
+  overflow:auto;
+}
+.arcade-dialog::backdrop {
+  background:#030712e8;
+  backdrop-filter:blur(6px);
+}
+.arcade-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+.arcade-heading h2 {
+  font:18px var(--mono);
+  color:#b7ef74;
+  margin:0;
+}
+.close-game {
+  border:1px solid #354159;
+  background:none;
+  color:#f1f7ff;
+  padding:4px 10px;
+}
+.arcade-dialog p {
+  color:#bbc5d4;
+  font:11px/1.8 var(--mono);
+}
+.game-score {
+  display:flex;
+  justify-content:space-between;
+  color:#86e1f5;
+  font:12px var(--mono);
+  padding:14px 0;
+}
+.arcade-dialog canvas {
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid #354159;
+  background:#101629;
+  image-rendering:pixelated;
+  touch-action:none;
+}
+.game-controls {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:16px;
+}
+.game-controls button {
+  background:#182438;
+  border:1px solid #48576e;
+  color:#f1f7ff;
+  padding:12px 18px;
+  font:12px var(--mono);
+  touch-action:none;
+}
+.game-controls .restart-game {
+  color:#b7ef74;
+}
+.no-motion *, .no-motion *::before, .no-motion *::after {
+  animation:none!important;
+  scroll-behavior:auto!important;
+  transition:none!important;
+}
+.game-picker {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+.game-picker button {
+  flex:1;
+  padding:12px 8px;
+  border:1px solid #354159;
+  background:#131d30;
+  color:#bbc5d4;
+  font:11px var(--mono);
+  letter-spacing:.5px;
+}
+.game-picker button[aria-pressed="true"] {
+  border-color:#b7ef74;
+  color:#b7ef74;
+  background:#b7ef7410;
+}
+.game-picker button:hover {
+  border-color:#86e1f5;
+}
+.game-score [hidden] {
+  display:none;
+}
+
+.game-picker {
+  flex-wrap:wrap;
+}
+.game-picker button {
+  flex:1 1 130px;
+}
+.game-controls [hidden] {
+  display:none;
+}
+
+
+@media (max-width: 520px) { .arcade-dialog { padding: 14px; } .game-controls { flex-wrap: wrap; } .game-controls button { padding: 10px 12px; } }
