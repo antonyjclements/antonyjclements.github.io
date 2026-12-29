@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The part of AI coding I underestimated in 2026 &mdash; Antony Clements</title>
+  <meta name="description" content="What Augmented Workflow taught me about explaining the same decision twice, and what I still want to measure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,700&amp;family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Silkscreen&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/styles.css">
+  <link rel="canonical" href="https://antonyjclements.github.io/posts/the-part-of-ai-coding-i-underestimated-in-2026/">
+<meta name="theme-color" content="#0b101b"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><script src="/arcade.js" defer></script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Antony Clements">
+  <meta property="og:title" content="The part of AI coding I underestimated in 2026 — Antony Clements">
+  <meta property="og:description" content="What Augmented Workflow taught me about explaining the same decision twice, and what I still want to measure.">
+  <meta property="og:url" content="https://antonyjclements.github.io/posts/the-part-of-ai-coding-i-underestimated-in-2026/">
+  <meta property="og:image" content="https://antonyjclements.github.io/assets/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Antony Clements — Notes on building software, in the site’s dark arcade theme.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The part of AI coding I underestimated in 2026 — Antony Clements">
+  <meta name="twitter:description" content="What Augmented Workflow taught me about explaining the same decision twice, and what I still want to measure.">
+  <meta name="twitter:image" content="https://antonyjclements.github.io/assets/social-preview.png">
+  <meta name="twitter:image:alt" content="Antony Clements — Notes on building software, in the site’s dark arcade theme.">
+  <meta property="article:published_time" content="2026-12-28">
+</head>
+<body class="article-page"><a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="inner header-row">
+  <a class="brand" href="/" aria-label="Antony Clements home"><span class="brand-icon" aria-hidden="true">&gt;_</span><span>ANTONY<span class="brand-dot">.</span>CLEMENTS</span></a>
+  <nav aria-label="Main navigation"><a href="/#transmissions" aria-current="location">Writing</a><a href="/experiments/">Experiments</a><a href="/#about">About</a><a href="https://github.com/antonyjclements">GitHub <span aria-hidden="true">↗</span></a><a class="nav-rss" href="/feed.xml">RSS</a></nav>
+</div></header>
+
+<main id="main" class="article-main"><a class="back-link" href="/#transmissions">← ALL WRITING</a>
+  <article><p class="eyebrow">AUGMENTED WORKFLOW · FIELD NOTES</p>
+<h1>The part of AI coding I underestimated in 2026</h1>
+<p class="meta"><time datetime="2026-12-28">28 DEC 2026</time><span>2 MIN READ</span><span>ANTONY CLEMENTS</span></p>
+<p>The part of AI coding I underestimated this year was how often I’d have to explain the same decision twice.</p>
+
+<p>An agent can read the code and see what we built. It can’t always tell why we built it that way, what we tried first, or which trade-off we made on purpose. If the answer lives in a chat I had three weeks ago, the next session has to rediscover it. So does the next person.</p>
+
+<p>That’s the problem I’ve been working on with <a href="https://github.com/antonyjclements/augmented-workflow">Augmented Workflow (AW)</a>. The idea is to keep the useful bits of that context beside the code: what we’re trying to build, why we made a choice, and what we learned when we got it wrong. Git gives us a way to review and change those records just like we do the code itself.</p>
+
+<p>One small example from the year: an agent finishes a task and the tool sends a notification. What does that notification actually tell you? It tells you it’s time to look at the result. It doesn’t tell you whether the version you’re about to accept is the one that was actually tested and reviewed. <a href="https://github.com/antonyjclements/augmented-workflow/pull/83">AW now treats those as separate things</a>. That distinction sounds obvious until you have several tasks running and a screen full of green ticks.</p>
+
+<p>The tests cover that distinction. They don’t tell me whether the workflow saves a team time. That’s what I want to learn in 2027: does writing down a decision once actually mean fewer corrections, cleaner handoffs and less time spent reconstructing what happened? And where does keeping all that context become more work than it saves?</p>
+
+<p>If you’ve been using coding agents on the same codebase for a while, I’d love to know: <strong>what do you still find yourself explaining twice?</strong></p>
+  </article><nav class="article-pagination" aria-label="More writing"><a href="/posts/park-the-ticket-not-the-queue/"><span>← PREVIOUS LEVEL</span><strong>Park the ticket, not the queue</strong></a><a href="/experiments/"><span>BONUS STAGE →</span><strong>Experiments: finding where project memory helps</strong></a></nav>
+</main>
+<footer class="site-footer"><div class="inner footer-row"><p>© 2026 Antony Clements <span class="footer-divider">/</span> Built with curiosity. Powered by tea.</p><div><button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause visual animations">FX <span>ON</span></button><a href="/feed.xml">RSS ↗</a><button class="secret-trigger" type="button" aria-label="Enter the secret arcade">INSERT COIN <span aria-hidden="true">◇</span></button></div></div></footer>
+
+</body>
+</html>
