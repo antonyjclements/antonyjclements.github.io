@@ -16,11 +16,11 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'arcade-dialog';
   dialog.setAttribute('aria-labelledby', 'arcade-title');
-  dialog.innerHTML = `<div class="arcade-heading"><h2 id="arcade-title">SECRET SECTOR</h2><button class="close-game" aria-label="Close arcade">✕</button></div>
+  dialog.innerHTML = `<div class="arcade-heading"><div class="arcade-brand"><picture class="wren-mark"><source media="(prefers-color-scheme: dark)" srcset="/assets/wren-dark.png"><img src="/assets/wren-light.png" alt="" width="42" height="42"></picture><div><p class="eyebrow">Bonus stage</p><h2 id="arcade-title">Wren Arcade</h2></div></div><button class="close-game" aria-label="Close arcade">✕</button></div>
     <div class="game-picker" role="group" aria-label="Choose a game">
-      <button type="button" data-game="invaders" aria-pressed="true">01 / INVADERS</button>
-      <button type="button" data-game="breakout" aria-pressed="false">02 / BREAKOUT</button>
-      <button type="button" data-game="maze" aria-pressed="false">03 / MAZE CHASE</button>
+      <button type="button" data-game="invaders" aria-pressed="true">Invaders</button>
+      <button type="button" data-game="breakout" aria-pressed="false">Breakout</button>
+      <button type="button" data-game="maze" aria-pressed="false">Maze Chase</button>
     </div>
     <p class="game-instructions"></p>
     <div class="game-score"><span>SCORE <span id="score">00000</span></span><span>WAVE <span id="wave">01</span></span><span id="lives-display" hidden>LIVES <span id="lives">03</span></span></div>
@@ -60,7 +60,7 @@
   function spawnBricks() {
     bricks = Array.from({ length: 40 }, (_, i) => ({
       x: 20 + (i % 8) * 56, y: 35 + Math.floor(i / 8) * 22,
-      color: ['#af91ee', '#7bdde4', '#b7ef74', '#af91ee', '#7bdde4'][Math.floor(i / 8)],
+      color: ['#c5a8ff', '#92b9dd', '#e6ca91', '#c5a8ff', '#92b9dd'][Math.floor(i / 8)],
     }));
     waveLabel.textContent = String(wave).padStart(2, '0');
   }
@@ -127,8 +127,8 @@
     status.textContent = `Game over. Score ${score}. Press restart for another run.`;
   }
   function draw() {
-    ctx.fillStyle = '#101629'; ctx.fillRect(0, 0, 480, 340);
-    ctx.fillStyle = '#384760';
+    ctx.fillStyle = '#151b31'; ctx.fillRect(0, 0, 480, 340);
+    ctx.fillStyle = '#42405e';
     for (let i = 0; i < 45; i++) ctx.fillRect((i * 109) % 480, (i * 67) % 320, 2, 2);
     if (selectedGame === 'maze') {
       drawMaze();
@@ -139,30 +139,30 @@
         ctx.fillStyle = '#ffffff30';
         ctx.fillRect(brick.x, brick.y, 50, 3);
       }
-      ctx.fillStyle = '#b7ef74';
+      ctx.fillStyle = '#e6ca91';
       ctx.fillRect(player, 300, 80, 8);
       ctx.fillStyle = '#eef1f6';
       ctx.fillRect(ball.x - 4, ball.y - 4, 8, 8);
     } else {
-      ctx.fillStyle = '#b7ef74';
+      ctx.fillStyle = '#e6ca91';
       ctx.fillRect(player + 10, 300, 8, 7);
       ctx.fillRect(player + 4, 307, 20, 6);
       ctx.fillRect(player, 313, 28, 7);
       for (const enemy of enemies) {
-        ctx.fillStyle = enemy.y < 70 ? '#af91ee' : '#7bdde4';
+        ctx.fillStyle = enemy.y < 70 ? '#c5a8ff' : '#92b9dd';
         sprite.forEach((row, y) => {
           for (let x = 0; x < row.length; x++) {
             if (row[x] === '1') ctx.fillRect(enemy.x + x * 2, enemy.y + y * 2, 2, 2);
           }
         });
       }
-      ctx.fillStyle = '#b7ef74';
+      ctx.fillStyle = '#e6ca91';
       for (const shot of shots) ctx.fillRect(shot.x, shot.y, 3, 9);
     }
-    ctx.fillStyle = '#394a64'; ctx.fillRect(0, 329, 480, 1);
+    ctx.fillStyle = '#5e557a'; ctx.fillRect(0, 329, 480, 1);
     if (!running) {
-      ctx.fillStyle = '#0b101bdd'; ctx.fillRect(0, 132, 480, 70);
-      ctx.fillStyle = '#b7ef74'; ctx.font = 'bold 21px monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#13182ded'; ctx.fillRect(0, 132, 480, 70);
+      ctx.fillStyle = '#e6ca91'; ctx.font = 'bold 21px monospace'; ctx.textAlign = 'center';
       ctx.fillText(restart.textContent === 'START' ? 'READY, PLAYER ONE?' : selectedGame === 'invaders' ? 'BUILD ZONE OVERRUN' : 'GAME OVER', 240, 174);
     }
   }
@@ -370,11 +370,11 @@
       [...row].forEach((cell, x) => {
         const px = left + x * tile, py = top + y * tile;
         if (cell === '#') {
-          ctx.fillStyle = '#365fba'; ctx.fillRect(px + 1, py + 1, 18, 18);
-          ctx.fillStyle = '#16254b'; ctx.fillRect(px + 3, py + 3, 14, 14);
+          ctx.fillStyle = '#7b68bf'; ctx.fillRect(px + 1, py + 1, 18, 18);
+          ctx.fillStyle = '#2b264d'; ctx.fillRect(px + 3, py + 3, 14, 14);
         } else if (pellets.has(`${x},${y}`)) {
           const size = cell === 'o' ? 8 : 3;
-          ctx.fillStyle = cell === 'o' ? '#b7ef74' : '#f1d8ac';
+          ctx.fillStyle = cell === 'o' ? '#e6ca91' : '#f1d8ac';
           ctx.fillRect(px + 10 - size / 2, py + 10 - size / 2, size, size);
         }
       });
@@ -387,11 +387,11 @@
     ctx.closePath(); ctx.fill();
     ghosts.forEach((ghost, index) => {
       const x = left + ghost.x * tile + 3, y = top + ghost.y * tile + 3;
-      ctx.fillStyle = powerTime > 0 ? '#6775e8' : ['#f27c9f', '#7bdde4', '#af91ee'][index];
+      ctx.fillStyle = powerTime > 0 ? '#9c86eb' : ['#f27c9f', '#92b9dd', '#c5a8ff'][index];
       ctx.fillRect(x + 2, y, 10, 3); ctx.fillRect(x, y + 3, 14, 9);
       ctx.fillRect(x, y + 12, 3, 3); ctx.fillRect(x + 5, y + 12, 3, 3); ctx.fillRect(x + 11, y + 12, 3, 3);
       ctx.fillStyle = '#eef1f6'; ctx.fillRect(x + 2, y + 4, 4, 4); ctx.fillRect(x + 8, y + 4, 4, 4);
-      ctx.fillStyle = '#101629'; ctx.fillRect(x + 3, y + 5, 2, 2); ctx.fillRect(x + 9, y + 5, 2, 2);
+      ctx.fillStyle = '#151b31'; ctx.fillRect(x + 3, y + 5, 2, 2); ctx.fillRect(x + 9, y + 5, 2, 2);
     });
   }
 

@@ -25,11 +25,11 @@ function arcade() {
   elements.canvas.getContext = () => ({
     fillRect(x, y, width, height) {
       if (width === 480 && height === 340) { painted.walls = []; painted.ghosts = []; }
-      if (this.fillStyle === '#365fba' && width === 18) painted.walls.push(`${Math.round((x - 31) / 20)},${Math.round((y - 21) / 20)}`);
-      if (['#6775e8', '#f27c9f', '#7bdde4', '#af91ee'].includes(this.fillStyle) && width === 10 && height === 3)
+      if (this.fillStyle === '#7b68bf' && width === 18) painted.walls.push(`${Math.round((x - 31) / 20)},${Math.round((y - 21) / 20)}`);
+      if (['#9c86eb', '#f27c9f', '#92b9dd', '#c5a8ff'].includes(this.fillStyle) && width === 10 && height === 3)
         painted.ghosts.push({ x: Math.round((x - 35) / 20), y: Math.round((y - 23) / 20) });
       if (this.fillStyle === '#eef1f6' && width === 8 && height === 8) painted.ball = { x: x + 4, y: y + 4 };
-      if (this.fillStyle === '#b7ef74' && width === 80 && height === 8) painted.paddle = { x, y };
+      if (this.fillStyle === '#e6ca91' && width === 80 && height === 8) painted.paddle = { x, y };
     },
     beginPath() {}, moveTo() {}, arc(x,y) { painted.runner = { x: Math.round((x - 40) / 20), y: Math.round((y - 30) / 20) }; }, closePath() {}, fill() {},
     fillText(text) { drawn.push(text); },
