@@ -20,7 +20,7 @@ The blog uses the Field Guide’s paper and violet palette, typography, and
 light/dark colors. The Field Guide is a separate GitHub Pages project with
 its own deployment. Do not add it to this site's sitemap.
 
-The arcade retains its own styling. Select **Arcade** in the footer or use
+The site header, favicon, and Wren Arcade use the Field Guide’s origami Wren. The arcade shares the paper and violet palette around its dark playing surface. Select **Arcade** in the footer or use
 **↑ ↑ ↓ ↓ ← → ← → B A**. Escape closes it. **FX** toggles motion, and the
 game pauses when its tab is hidden or unfocused.
 

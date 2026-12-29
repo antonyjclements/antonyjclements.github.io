@@ -130,3 +130,6 @@ pre code { padding: 0; background: transparent; font: inherit; }
   .site-header nav { column-gap: .5rem; }
   .site-header nav a { font-size: .78rem; }
 }
+.brand { display: inline-flex; align-items: center; gap: .5rem; }
+.wren-mark { display: inline-flex; flex: none; }
+.wren-mark img { display: block; object-fit: contain; }
